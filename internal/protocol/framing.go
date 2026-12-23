@@ -13,7 +13,7 @@ const MaxFrameSize = 1 << 20
 var (
 	ErrFrameTooLarge = errors.New("frame too large")
 	ErrInvalidFrame  = errors.New("invalid frame")
-	ErrBadPayload= errors.New("bad payload")
+	ErrBadPayload    = errors.New("bad payload")
 )
 
 func WriteFrame(w io.Writer, v any) error {
@@ -62,12 +62,13 @@ func ReadFrame(r io.Reader, v any) error {
 	//decode payload
 	payload := make([]byte, n)
 	if _, err := io.ReadFull(r, payload); err != nil {
-	  if errors.Is(err,io.EOF){
-	   err= io.ErrUnexpectedEOF}
+		if errors.Is(err, io.EOF) {
+			err = io.ErrUnexpectedEOF
+		}
 		return fmt.Errorf("read payload: %w", err)
 	}
 	if err := json.Unmarshal(payload, v); err != nil {
-		return fmt.Errorf("%w,%w",ErrBadPayload, err)
+		return fmt.Errorf("%w,%w", ErrBadPayload, err)
 	}
 	return nil
 }
