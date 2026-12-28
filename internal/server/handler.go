@@ -57,7 +57,7 @@ func (h *Handler) Handle(conn net.Conn) {
 	}
 }
 //StubDispatch is a placeholder until storage exists
-func StubDispathc(req protocol.Request) protocol.Response{
+func StubDispatch(req protocol.Request) protocol.Response{
   var resp protocol.Response
 	switch req.Op {
 	case protocol.OpGet:
