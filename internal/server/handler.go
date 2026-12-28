@@ -39,8 +39,8 @@ func (h *Handler) Handle(conn net.Conn) {
 	for {
 		var req protocol.Request
 		var resp protocol.Response
-		if err := c.ReadReaquest(&req); err != nil {
-			if !errors.Is(err, protocol.ErrBadPaylod) {
+		if err := c.ReadRequest(&req); err != nil {
+			if !errors.Is(err, protocol.ErrBadPayload) {
 				//EOF, timeout,oversized frame...-->close
 				return
 			}
