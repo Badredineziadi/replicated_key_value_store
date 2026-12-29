@@ -13,6 +13,7 @@ import (
 
 	"replicated-kv/internal/server"
 	"replicated-kv/internal/transport"
+	"replicated-kv/internal/storage"
 )
 
 func main() {
@@ -41,9 +42,13 @@ func run(ctx context.Context, args []string, stdout, stderr io.Writer) error {
 		return fmt.Errorf("unexpected arguments: %v", fs.Args())
 	}
 
-	h, err := server.NewHandler(*timeout, server.StubDispatch)
+	dispatch,err:= server.NewDispatch(storage.New())
 	if err != nil {
 		return err
+	}
+	h,err:=server.NewHandler(*timeout,dispatch)
+	if err!= nil{
+	 return err
 	}
 	ln, err := transport.NewListener(*addr, h.Handle)
 	if err != nil {

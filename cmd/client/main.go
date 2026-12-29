@@ -62,7 +62,11 @@ func run(args []string, stdout, stderr io.Writer) error {
 	if resp.Status != protocol.StatusOK {
 		return fmt.Errorf("server replied %s: %s", resp.Status, resp.Value)
 	}
-	fmt.Fprintln(stdout, resp.Value)
+	if resp.Value==""{
+	 fmt.Fprintln(stdout, "OK")
+	}else{
+	 fmt.Fprintln(stdout,resp.Value)
+	}
 	return nil
 }
 
